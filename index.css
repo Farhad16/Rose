@@ -1,0 +1,145 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #000;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+/* ---- Bokeh canvas ---- */
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Scene ---- */
+.scene {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+
+/* ---- Rose SVG ---- */
+#svg {
+  width: min(480px, 92vw);
+  height: auto;
+  cursor: pointer;
+  background: radial-gradient(ellipse at 50% 45%, rgba(30,6,0,0.55) 0%, transparent 72%);
+  border-radius: 50%;
+}
+
+/* Hover pulse animation on the whole SVG */
+
+
+/* ---- Love text ---- */
+.text-container {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+}
+
+.love-text {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  background: linear-gradient(118deg,
+    #ff8fa3 0%,
+    #ffd700 20%,
+    #dd1133 42%,
+    #ffd700 62%,
+    #ff8fa3 82%,
+    #ffd700 100%
+  );
+  background-size: 260% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: 0.18em;
+  font-style: italic;
+  animation: shimmerText 5s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(210, 10, 45, 0.7));
+}
+@keyframes shimmerText {
+  from { background-position: 0% center; }
+  to   { background-position: 260% center; }
+}
+
+.cursor {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  color: #dd1133;
+  animation: blink 0.75s step-start infinite;
+  filter: drop-shadow(0 0 7px rgba(220, 10, 50, 0.9));
+}
+.cursor.hidden { opacity: 0; animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---- Particles ---- */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.particle {
+  position: absolute;
+  opacity: 0;
+  animation: fall linear forwards;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  padding: 12px;
+  margin: -12px;
+}
+.particle svg,
+.particle > * {
+  pointer-events: none;
+}
+@keyframes fall {
+  0%   { opacity: 0.92; transform: translateY(0) rotate(0deg) scale(1); }
+  55%  { opacity: 0.50; }
+  100% { opacity: 0;    transform: translateY(100vh) rotate(750deg) scale(0.15); }
+}
+
+/* ---- Blast mini hearts ---- */
+.blast-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  animation: blastFly ease-out forwards;
+}
+@keyframes blastFly {
+  0%   { opacity: 1;   transform: translate(0, 0) scale(1) rotate(0deg); }
+  60%  { opacity: 0.8; }
+  100% { opacity: 0;   transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(180deg); }
+}
+
+/* ---- Romantic word popup ---- */
+.romantic-word {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: bold;
+  white-space: nowrap;
+  translate: -50% -50%;
+  text-shadow: 0 0 12px currentColor, 0 0 28px currentColor;
+  animation: wordFloat 2s ease-out forwards;
+}
+@keyframes wordFloat {
+  0%   { opacity: 0;   transform: scale(0.3) translateY(0); }
+  18%  { opacity: 1;   transform: scale(1.25) translateY(-8px); }
+  55%  { opacity: 1;   transform: scale(1)    translateY(-40px); }
+  100% { opacity: 0;   transform: scale(0.85) translateY(-80px); }
+}
